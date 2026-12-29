@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Raqib — character sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#08090C; --surface:#0E1015; --surface-2:#14171F; --line:rgba(255,255,255,.08);
+    --text:#F6F1E7; --dim:#8B8F9A;
+    --saffron:#F2A93B; --ember:#FF7A2F; --papyrus:#F3E7D0; --glacier:#5FE3C0;
+    --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:"Space Grotesk","Inter",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --ar:"IBM Plex Sans Arabic","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  .sheet{width:1400px;padding:64px 72px 80px;position:relative;overflow:hidden}
+  .sheet:before{content:"";position:absolute;left:-10%;top:-30%;width:70%;height:70%;background:radial-gradient(closest-side,rgba(242,169,59,.12),transparent 70%)}
+  .sheet:after{content:"";position:absolute;right:-12%;top:20%;width:55%;height:60%;background:radial-gradient(closest-side,rgba(95,227,192,.07),transparent 70%)}
+  .rel{position:relative}
+  h2{font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
+  .rule{height:1px;background:var(--line);margin:34px 0}
+
+  .head{display:flex;align-items:center;justify-content:space-between;gap:48px}
+  .lock{display:flex;align-items:center;gap:22px}
+  .lock .wm{font:600 82px/.94 var(--serif);letter-spacing:-.04em;letter-spacing:-.02em}
+  .lock .ar{font:600 30px/1 var(--ar);color:var(--saffron);margin-top:10px;letter-spacing:.02em}
+  .tagline{font:400 19px/1.45 var(--sans);color:#CFC8BA;max-width:420px}
+  .tagline b{color:var(--text);font-weight:600}
+
+  .chars{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+  .stage{background:linear-gradient(180deg,#0D1016,#0A0C10);border:1px solid var(--line);border-radius:24px;padding:26px 30px 0;display:flex;align-items:flex-end;justify-content:center;gap:34px;position:relative;overflow:hidden}
+  .stage .floor{position:absolute;left:0;right:0;bottom:64px;height:1px;background:linear-gradient(90deg,transparent,rgba(242,169,59,.35),transparent)}
+  .stage img{display:block;width:230px;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
+  .stage .small{width:150px;opacity:.95}
+
+  .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .chip{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .chip .c{height:56px}
+  .chip .m{padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline}
+  .chip .n{font:600 12px/1.3 var(--sans)}
+  .chip .h{font:400 10px/1.3 var(--mono);color:var(--dim)}
+
+  .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .card .k{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+
+  .sizes{display:flex;align-items:center;gap:18px}
+  .sizes img{border-radius:26%}
+
+  /* discord profile card */
+  .prof{display:flex;gap:14px;align-items:flex-start}
+  .prof .av{width:56px;height:56px;border-radius:50%;overflow:hidden;position:relative}
+  .prof .av img{width:100%;height:100%;display:block}
+  .prof .dot{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:50%;background:#3DD68C;border:3px solid var(--surface)}
+  .prof .name{font:600 15px/1.3 var(--sans);display:flex;align-items:center;gap:8px}
+  .prof .tag{background:#5FE3C0;color:#06231C;font:700 9px/1 var(--sans);padding:3px 5px;border-radius:4px;letter-spacing:.04em}
+  .prof .sub{font:400 12px/1.5 var(--sans);color:var(--dim);margin-top:4px}
+  .msg{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .msg .who{font:600 13px/1.3 var(--sans);color:#E8E2D6}
+  .msg .who i{font:400 10px/1 var(--mono);color:var(--dim);font-style:normal;margin-left:6px}
+  .msg .embed{margin-top:8px;border-left:3px solid var(--saffron);background:#12151C;border-radius:8px;padding:12px 14px}
+  .msg .embed .t{font:600 13px/1.3 var(--sans)}
+  .msg .embed .d{font:400 12px/1.55 var(--sans);color:#9AA0AB;margin-top:5px}
+
+  /* dashboard snippet */
+  .side{background:#0B0D12;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .side .brand{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .side .brand img{width:28px;height:28px;border-radius:8px}
+  .side .brand span{font:600 14px/1 var(--sans)}
+  .side .item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font:500 12.5px/1 var(--sans);color:#9AA0AB}
+  .side .item.on{background:rgba(242,169,59,.12);color:var(--saffron)}
+  .side .item.x{color:var(--glacier)}
+  .side .ic{width:14px;height:14px;border-radius:4px;background:currentColor;opacity:.55}
+
+  .xcard{background:linear-gradient(160deg,rgba(95,227,192,.10),rgba(95,227,192,.02));border:1px solid rgba(95,227,192,.28);border-radius:18px;padding:20px}
+  .xcard .k{color:var(--glacier)}
+  .xcard .t{font:400 26px/1.15 var(--serif);margin-bottom:8px}
+  .xcard p{font:400 13px/1.6 var(--sans);color:#B9C6C2}
+  .xrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .pill{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 9px;border-radius:999px;border:1px solid rgba(95,227,192,.35);color:var(--glacier)}
+
+  .foot{display:flex;justify-content:space-between;margin-top:40px;font:400 10px/1 var(--mono);letter-spacing:.1em;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <div class="head rel">
+    <div class="lock">
+      <img src="../public/assets/raqib-avatar.svg" width="112" height="112" alt="">
+      <div>
+        <div class="wm">Raqib</div>
+        <div class="ar">رقيب</div>
+      </div>
+    </div>
+    <div class="tagline"><b>The one who watches.</b> An owl on the night shift, a lantern in the dark. It keeps the rules, keeps the record, and speaks once.</div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="chars rel">
+    <div class="stage">
+      <div class="floor"></div>
+      <img class="small" src="../public/assets/raqib-avatar.svg" alt="">
+      <img src="../public/assets/raqib-character.svg" alt="Raqib the owl">
+    </div>
+    <div>
+      <h2>Colour — night, lamp, papyrus</h2>
+      <div class="chips">
+        <div class="chip"><div class="c" style="background:#08090C"></div><div class="m"><span class="n">Ink</span><span class="h">#08090C</span></div></div>
+        <div class="chip"><div class="c" style="background:#0E1015"></div><div class="m"><span class="n">Surface</span><span class="h">#0E1015</span></div></div>
+        <div class="chip"><div class="c" style="background:#F3E7D0"></div><div class="m"><span class="n">Papyrus</span><span class="h">#F3E7D0</span></div></div>
+        <div class="chip"><div class="c" style="background:linear-gradient(120deg,#FFD98A,#F2A93B 55%,#FF7A2F)"></div><div class="m"><span class="n">Lamp</span><span class="h">#F2A93B → #FF7A2F</span></div></div>
+        <div class="chip"><div class="c" style="background:#5FE3C0"></div><div class="m"><span class="n">Glacier</span><span class="h">#5FE3C0 · RaqibX</span></div></div>
+        <div class="chip"><div class="c" style="background:#8B8F9A"></div><div class="m"><span class="n">Ash</span><span class="h">#8B8F9A</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="row rel">
+    <div class="card">
+      <div class="k">Avatar · 96 / 56 / 32</div>
+      <div class="sizes">
+        <img src="../public/assets/raqib-avatar.svg" width="96" height="96" alt="">
+        <img src="../public/assets/raqib-avatar.svg" width="56" height="56" alt="">
+        <img src="../public/assets/raqib-avatar.svg" width="32" height="32" alt="">
+      </div>
+      <div style="font:400 12px/1.6 var(--mono);color:var(--dim);margin-top:16px">One face, no lettering. Papyrus owl on ink, amber eyes.</div>
+    </div>
+
+    <div class="card">
+      <div class="k">On Discord</div>
+      <div class="prof">
+        <div class="av"><img src="../public/assets/raqib-avatar.svg" alt=""><span class="dot"></span></div>
+        <div>
+          <div class="name">Raqib <span class="tag">APP</span></div>
+          <div class="sub">Watching · 1 server</div>
+        </div>
+      </div>
+      <div class="msg">
+        <div class="who">Raqib <i>today at 03:14</i></div>
+        <div class="embed"><div class="t">Message removed</div><div class="d">Invite link in #general. Sender muted for 10 minutes.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="k">In the dashboard</div>
+      <div class="side">
+        <div class="brand"><img src="../public/assets/raqib-avatar.svg" alt=""><span>Raqib</span></div>
+        <div class="item on"><span class="ic"></span>Overview</div>
+        <div class="item"><span class="ic"></span>Automod</div>
+        <div class="item"><span class="ic"></span>Tickets</div>
+        <div class="item x"><span class="ic"></span>RaqibX · AI</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row rel" style="margin-top:20px;grid-template-columns:1.4fr 1fr 1fr">
+    <div class="xcard">
+      <div class="k">RaqibX — the AI layer</div>
+      <div class="t">Same owl, glacier eyes.</div>
+      <p>RaqibX is the paid brain inside Raqib: it reads the server, writes the rules, reviews the queue, and answers in the dashboard and in Discord. The character does not change — only the lamp colour does.</p>
+      <div class="xrow"><span class="pill">AI moderation</span><span class="pill">Digest</span><span class="pill">Ticket summaries</span><span class="pill">Setup wizard</span></div>
+    </div>
+    <div class="card">
+      <div class="k">RaqibX avatar</div>
+      <div class="sizes">
+        <svg width="96" height="96" viewBox="0 0 200 200" style="border-radius:26%"><defs><linearGradient id="mint" x1="58" y1="44" x2="152" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#C8FFF2"/><stop offset=".5" stop-color="#5FE3C0"/><stop offset="1" stop-color="#2FB89B"/></linearGradient></defs><rect width="200" height="200" rx="52" fill="#08120F"/><path d="M64 68 52 32 88 52Z" fill="#EAF6F1"/><path d="M136 68 148 32 112 52Z" fill="#EAF6F1"/><path d="M100 42c33 0 53 24 53 55 0 34-24 60-53 60s-53-26-53-60c0-31 20-55 53-55Z" fill="#EAF6F1"/><circle cx="79" cy="96" r="15.5" fill="url(#mint)"/><circle cx="121" cy="96" r="15.5" fill="url(#mint)"/><circle cx="79" cy="96" r="6.2" fill="#08120F"/><circle cx="121" cy="96" r="6.2" fill="#08120F"/><path d="M100 108l7.5 12.5L100 129l-7.5-8.5Z" fill="#2FB89B"/></svg>
+      </div>
+      <div style="font:400 12px/1.6 var(--mono);color:var(--dim);margin-top:14px">Used inside the RaqibX section only.</div>
+    </div>
+    <div class="card">
+      <div class="k">Voice</div>
+      <div style="font:400 13px/1.7 var(--sans);color:#C6BFB1">"Three messages removed in #general. Two were invites, one was a slur. All three senders are muted for 10 minutes."</div>
+      <div style="font:400 13px/1.7 var(--sans);color:var(--dim);margin-top:12px">Short. Certain. No exclamation marks, no emoji, no blame.</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>RAQIB · CHARACTER SHEET · v2</span><span>CHARACTER: OWL ON THE NIGHT SHIFT · LANTERN · GLACIER FOR RAQIBX</span></div>
+</div>
+</body>
+</html>

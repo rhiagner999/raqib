@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#08090C;--surface:#0E1015;--line:rgba(255,255,255,.09);--text:#F6F1E7;--dim:#8B8F9A;
+        --ash:#8B8F9A;--lamp:#F2A93B;--ember:#FF7A2F;--glacier:#5FE3C0;
+        --sans:"Inter",system-ui,sans-serif;--disp:"Space Grotesk",sans-serif;--mono:"JetBrains Mono",monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font-family:var(--sans)}
+  .sheet{width:1240px;padding:40px 48px 44px;position:relative;overflow:hidden}
+  .sheet:before{content:"";position:absolute;right:-10%;top:-40%;width:55%;height:100%;background:radial-gradient(closest-side,rgba(242,169,59,.09),transparent 70%)}
+  .hdr{display:flex;align-items:baseline;gap:16px;margin-bottom:6px;position:relative}
+  .hdr h1{font-family:var(--disp);font-weight:600;font-size:30px;letter-spacing:-.03em}
+  .hdr span{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;position:relative}
+  .b{background:linear-gradient(180deg,#101319,#0B0D12);border:1px solid var(--line);border-radius:18px;padding:22px 18px;display:grid;justify-items:center;gap:12px;text-align:center}
+  .b svg{width:88px;height:88px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+  .b .n{font-family:var(--disp);font-weight:600;font-size:16px;letter-spacing:-.01em}
+  .b .p{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .b .perk{font-size:11.5px;color:#A9A294;line-height:1.5}
+  .t1{--c:var(--ash)} .t2{--c:var(--lamp)} .t3{--c:var(--glacier)} .t4{--c:var(--ember)}
+</style>
+</head>
+<body>
+
+<!-- ── A: shields ─────────────────────────────────────────── -->
+<div class="sheet" id="dir-a">
+  <div class="hdr"><h1>Direction A — Shields</h1><span>heraldic · pips per tier · engraved edge</span></div>
+  <div class="row">
+    <div class="b t1"><svg viewBox="0 0 100 100"><path d="M50 8 86 20v34c0 20-16 32-36 40C30 86 14 74 14 54V20Z" fill="#12151C" stroke="var(--c)" stroke-width="3"/><path d="M50 22v52" stroke="var(--c)" stroke-width="2" opacity=".5"/><circle cx="50" cy="44" r="7" fill="var(--c)"/><rect x="42" y="70" width="16" height="3" rx="1.5" fill="var(--c)" opacity=".7"/></svg><div class="n">Watcher</div><div class="p">Free</div><div class="perk">1× coins · 1 server</div></div>
+    <div class="b t2"><svg viewBox="0 0 100 100"><path d="M50 8 86 20v34c0 20-16 32-36 40C30 86 14 74 14 54V20Z" fill="#141008" stroke="var(--c)" stroke-width="3"/><path d="M50 22v52" stroke="var(--c)" stroke-width="2" opacity=".5"/><circle cx="50" cy="42" r="7" fill="var(--c)"/><rect x="38" y="70" width="24" height="3" rx="1.5" fill="var(--c)"/><rect x="38" y="76" width="10" height="3" rx="1.5" fill="var(--c)" opacity=".55"/></svg><div class="n">Lamp</div><div class="p">Pro · $4.99</div><div class="perk">1.5× coins · 3 servers</div></div>
+    <div class="b t3"><svg viewBox="0 0 100 100"><path d="M50 8 86 20v34c0 20-16 32-36 40C30 86 14 74 14 54V20Z" fill="#08130F" stroke="var(--c)" stroke-width="3"/><path d="M50 22v52" stroke="var(--c)" stroke-width="2" opacity=".5"/><circle cx="50" cy="42" r="7" fill="var(--c)"/><rect x="38" y="70" width="24" height="3" rx="1.5" fill="var(--c)"/><rect x="38" y="76" width="24" height="3" rx="1.5" fill="var(--c)" opacity=".55"/><path d="M50 88l4-6-4-6-4 6Z" fill="var(--c)"/></svg><div class="n">Glacier</div><div class="p">RaqibX · $14.99</div><div class="perk">2× coins · 10 servers · AI</div></div>
+    <div class="b t4"><svg viewBox="0 0 100 100"><path d="M50 8 86 20v34c0 20-16 32-36 40C30 86 14 74 14 54V20Z" fill="#150D08" stroke="var(--c)" stroke-width="3"/><path d="M50 22v52" stroke="var(--c)" stroke-width="2" opacity=".5"/><circle cx="50" cy="42" r="7" fill="var(--c)"/><rect x="38" y="70" width="24" height="3" rx="1.5" fill="var(--c)"/><rect x="38" y="76" width="24" height="3" rx="1.5" fill="var(--c)" opacity=".55"/><path d="M42 62l8 6 8-6" stroke="var(--c)" stroke-width="2.5" fill="none"/></svg><div class="n">Nightwatch</div><div class="p">RaqibX+ · $24.99</div><div class="perk">3× coins · 25 servers · 30M</div></div>
+  </div>
+</div>
+
+<!-- ── B: gems ────────────────────────────────────────────── -->
+<div class="sheet" id="dir-b">
+  <div class="hdr"><h1>Direction B — Cut gems</h1><span>faceted lozenge · inner glow · one facet per tier</span></div>
+  <div class="row">
+    <div class="b t1"><svg viewBox="0 0 100 100"><path d="M50 10 88 50 50 90 12 50Z" fill="#12151C" stroke="var(--c)" stroke-width="3"/><path d="M50 10v80M12 50h76" stroke="var(--c)" stroke-width="1.2" opacity=".35"/><circle cx="50" cy="50" r="8" fill="var(--c)" opacity=".85"/></svg><div class="n">Watcher</div><div class="p">Free</div><div class="perk">1× coins · 1 server</div></div>
+    <div class="b t2"><svg viewBox="0 0 100 100"><path d="M50 10 88 50 50 90 12 50Z" fill="#141008" stroke="var(--c)" stroke-width="3"/><path d="M50 10v80M12 50h76" stroke="var(--c)" stroke-width="1.2" opacity=".35"/><circle cx="50" cy="50" r="9" fill="var(--c)"/><circle cx="50" cy="50" r="14" fill="none" stroke="var(--c)" stroke-width="1.5" opacity=".5"/></svg><div class="n">Lamp</div><div class="p">Pro · $4.99</div><div class="perk">1.5× coins · 3 servers</div></div>
+    <div class="b t3"><svg viewBox="0 0 100 100"><path d="M50 10 88 50 50 90 12 50Z" fill="#08130F" stroke="var(--c)" stroke-width="3"/><path d="M50 10v80M12 50h76M30 30l40 40M70 30 30 70" stroke="var(--c)" stroke-width="1.1" opacity=".3"/><circle cx="50" cy="50" r="10" fill="var(--c)"/><circle cx="50" cy="50" r="17" fill="none" stroke="var(--c)" stroke-width="1.5" opacity=".45"/></svg><div class="n">Glacier</div><div class="p">RaqibX · $14.99</div><div class="perk">2× coins · 10 servers · AI</div></div>
+    <div class="b t4"><svg viewBox="0 0 100 100"><path d="M50 8 90 50 50 92 10 50Z" fill="#150D08" stroke="var(--c)" stroke-width="3"/><path d="M50 8v84M10 50h80M30 30l40 40M70 30 30 70" stroke="var(--c)" stroke-width="1.1" opacity=".3"/><circle cx="50" cy="50" r="11" fill="var(--c)"/><circle cx="50" cy="50" r="19" fill="none" stroke="var(--c)" stroke-width="1.5" opacity=".45"/><path d="M50 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#150D08"/></svg><div class="n">Nightwatch</div><div class="p">RaqibX+ · $24.99</div><div class="perk">3× coins · 25 servers · 30M</div></div>
+  </div>
+</div>
+
+<!-- ── C: eye sigils ──────────────────────────────────────── -->
+<div class="sheet" id="dir-c">
+  <div class="hdr"><h1>Direction C — Eye sigils</h1><span>the owl opens wider as the tier rises</span></div>
+  <div class="row">
+    <div class="b t1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#12151C" stroke="var(--c)" stroke-width="3"/><path d="M28 50c6-6 14-9 22-9s16 3 22 9c-6 6-14 9-22 9s-16-3-22-9Z" fill="none" stroke="var(--c)" stroke-width="3"/><circle cx="50" cy="50" r="4" fill="var(--c)"/></svg><div class="n">Watcher</div><div class="p">Free</div><div class="perk">1× coins · 1 server</div></div>
+    <div class="b t2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#141008" stroke="var(--c)" stroke-width="3"/><path d="M26 50c7-9 15-13 24-13s17 4 24 13c-7 9-15 13-24 13s-17-4-24-13Z" fill="none" stroke="var(--c)" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="var(--c)"/></svg><div class="n">Lamp</div><div class="p">Pro · $4.99</div><div class="perk">1.5× coins · 3 servers</div></div>
+    <div class="b t3"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#08130F" stroke="var(--c)" stroke-width="3"/><circle cx="50" cy="50" r="22" fill="none" stroke="var(--c)" stroke-width="1.4" opacity=".5"/><path d="M24 50c8-12 17-17 26-17s18 5 26 17c-8 12-17 17-26 17s-18-5-26-17Z" fill="none" stroke="var(--c)" stroke-width="3"/><circle cx="50" cy="50" r="8" fill="var(--c)"/></svg><div class="n">Glacier</div><div class="p">RaqibX · $14.99</div><div class="perk">2× coins · 10 servers · AI</div></div>
+    <div class="b t4"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#150D08" stroke="var(--c)" stroke-width="3"/><circle cx="50" cy="50" r="26" fill="none" stroke="var(--c)" stroke-width="1.2" opacity=".45"/><circle cx="50" cy="50" r="18" fill="none" stroke="var(--c)" stroke-width="1.2" opacity=".3"/><path d="M22 50c8-13 18-19 28-19s20 6 28 19c-8 13-18 19-28 19s-20-6-28-19Z" fill="none" stroke="var(--c)" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="var(--c)"/><path d="M50 20v-6M50 86v-6M20 50h-6M86 50h-6" stroke="var(--c)" stroke-width="2" stroke-linecap="round"/></svg><div class="n">Nightwatch</div><div class="p">RaqibX+ · $24.99</div><div class="perk">3× coins · 25 servers · 30M</div></div>
+  </div>
+</div>
+
+<!-- ── D: wax seals ───────────────────────────────────────── -->
+<div class="sheet" id="dir-d">
+  <div class="hdr"><h1>Direction D — Seals</h1><span>pressed wax · ring of notches · the owl pressed in</span></div>
+  <div class="row">
+    <div class="b t1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#12151C" stroke="var(--c)" stroke-width="2"/><circle cx="50" cy="50" r="28" fill="none" stroke="var(--c)" stroke-width="1" opacity=".4"/><circle cx="50" cy="50" r="7" fill="var(--c)" opacity=".8"/><circle cx="50" cy="14" r="3" fill="var(--c)" opacity=".6"/></svg><div class="n">Watcher</div><div class="p">Free</div><div class="perk">1× coins · 1 server</div></div>
+    <div class="b t2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#141008" stroke="var(--c)" stroke-width="2"/><circle cx="50" cy="50" r="28" fill="none" stroke="var(--c)" stroke-width="1" opacity=".4"/><circle cx="50" cy="50" r="8" fill="var(--c)"/><circle cx="50" cy="14" r="3" fill="var(--c)"/><circle cx="14" cy="50" r="3" fill="var(--c)" opacity=".7"/></svg><div class="n">Lamp</div><div class="p">Pro · $4.99</div><div class="perk">1.5× coins · 3 servers</div></div>
+    <div class="b t3"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#08130F" stroke="var(--c)" stroke-width="2"/><circle cx="50" cy="50" r="27" fill="none" stroke="var(--c)" stroke-width="1" opacity=".4"/><circle cx="50" cy="50" r="9" fill="var(--c)"/><circle cx="50" cy="14" r="3" fill="var(--c)"/><circle cx="14" cy="50" r="3" fill="var(--c)"/><circle cx="86" cy="50" r="3" fill="var(--c)" opacity=".7"/></svg><div class="n">Glacier</div><div class="p">RaqibX · $14.99</div><div class="perk">2× coins · 10 servers · AI</div></div>
+    <div class="b t4"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#150D08" stroke="var(--c)" stroke-width="2.5"/><circle cx="50" cy="50" r="27" fill="none" stroke="var(--c)" stroke-width="1" opacity=".45"/><path d="M50 40c9 0 15 6 15 15 0 10-7 16-15 16s-15-6-15-16c0-9 6-15 15-15Z" fill="none" stroke="var(--c)" stroke-width="2"/><circle cx="44" cy="55" r="3.4" fill="var(--c)"/><circle cx="56" cy="55" r="3.4" fill="var(--c)"/><circle cx="50" cy="14" r="3" fill="var(--c)"/><circle cx="14" cy="50" r="3" fill="var(--c)"/><circle cx="86" cy="50" r="3" fill="var(--c)"/><circle cx="50" cy="86" r="3" fill="var(--c)"/></svg><div class="n">Nightwatch</div><div class="p">RaqibX+ · $24.99</div><div class="perk">3× coins · 25 servers · 30M</div></div>
+  </div>
+</div>
+
+</body>
+</html>
