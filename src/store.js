@@ -56,7 +56,7 @@ function blank(meta = {}) {
     meta: { id: meta.id || '', name: meta.name || '', icon: meta.icon || null, members: meta.members || 0, owner: !!meta.owner },
     config: defaultConfig(),
     counters: { messages: 0, joins: 0, automodActions: 0, ticketsOpened: 0, commands: 0 },
-    daily: {}, levels: {}, warnings: {}, tickets: {}, giveaways: {}, audit: [], activity: [],
+    daily: {}, levels: {}, coins: {}, profiles: {}, warnings: {}, tickets: {}, giveaways: {}, audit: [], activity: [],
     ai: { tokensUsed: 0, month: new Date().toISOString().slice(0, 7) },
   };
 }
