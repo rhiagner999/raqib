@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raqib — the night shift for your Discord server</title>
+<meta name="description" content="Raqib keeps the rules, keeps the record, and speaks once. Moderation, tickets, levels, logs and RaqibX, its AI, in one bot and one dashboard.">
+<link rel="icon" href="/assets/raqib-avatar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/">
+      <img src="/assets/raqib-avatar.svg" alt="Raqib">
+      <div><b>Raqib</b></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#modules">Features</a>
+      <a href="#raqibx">RaqibX</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-quiet" href="/dashboard">Open dashboard</a>
+      <a class="btn btn-primary" id="invite" href="#">Add to Discord</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge badge-lamp">All-in-one · free to start</span>
+      <h1>The night shift<br>for your<br><em>Discord server.</em></h1>
+      <p class="lede">Raqib keeps the rules, keeps the record, and speaks once. Moderation, logs, tickets, levels and roles in one bot, with a dashboard that controls all of it.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" id="invite2" href="#">Add to Discord</a>
+        <a class="btn btn-ghost" href="/dashboard">See the dashboard</a>
+      </div>
+      <p class="hero-note">Free forever for the core. Pro adds server backup and custom branding. RaqibX adds the AI layer.</p>
+    </div>
+    <div class="hero-art">
+      <div class="halo"></div>
+      <img class="owl" src="/assets/raqib-character.svg" alt="Raqib, the owl that keeps watch">
+      <div class="float float-1">
+        <div class="k">Automod · today</div>
+        <div class="v">14</div>
+        <div class="k" style="margin-top:2px">messages removed</div>
+        <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M0 26 L15 22 L30 24 L45 15 L60 19 L75 10 L90 14 L105 6 L120 9" stroke="#F2A93B" stroke-width="1.6" fill="none"/></svg>
+      </div>
+      <div class="float float-2">
+        <div class="k">RaqibX</div>
+        <div style="font-size:12.5px;color:#DCF2EB;margin-top:4px;max-width:190px">"Two raid accounts joined in the last hour. Both were removed."</div>
+      </div>
+      <div class="float float-3">
+        <div class="k">Tickets open</div>
+        <div class="v">3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><b>18</b> modules</span>
+    <span><b>1</b> dashboard</span>
+    <span><b>0</b> config files to hand-edit</span>
+    <span><b>RaqibX</b> AI on both surfaces</span>
+    <span><b>Open source</b> MIT</span>
+  </div>
+</div>
+
+<section class="section" id="modules">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">What it does</span>
+      <h2>Everything a server needs,<br>in one quiet bot.</h2>
+      <p>ProBot splits this across twenty modules and Vetox across eleven sections. Raqib keeps the same depth but puts every switch on one screen.</p>
+    </div>
+    <div class="modules" id="module-grid"></div>
+  </div>
+</section>
+
+<section class="section xband" id="raqibx">
+  <div class="wrap grid2">
+    <div>
+      <span class="badge badge-glacier">RaqibX · AI layer</span>
+      <h2>Raqib, with<br><span>glacier eyes.</span></h2>
+      <p class="lede">RaqibX is the paid brain inside Raqib. It reads the server, writes the rules, reviews the queue and answers in both places — the dashboard and Discord — with the same voice.</p>
+      <div class="xlist">
+        <div class="xitem"><span class="dot"></span><div><b>AI moderation</b><span>Every flagged message gets a verdict and a reason.</span></div></div>
+        <div class="xitem"><span class="dot"></span><div><b>Rules in plain language</b><span>Type the rule, Raqib writes the config.</span></div></div>
+        <div class="xitem"><span class="dot"></span><div><b>Ticket summaries</b><span>Open a ticket, read three lines, reply.</span></div></div>
+        <div class="xitem"><span class="dot"></span><div><b>Nightly digest</b><span>One message a day, only what changed.</span></div></div>
+        <div class="xitem"><span class="dot"></span><div><b>Setup wizard</b><span>Describe the server, get a working setup.</span></div></div>
+        <div class="xitem"><span class="dot"></span><div><b>Raid detection</b><span>Account age, join bursts, avatar signals.</span></div></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-glacier" href="#pricing">See RaqibX plans</a>
+        <a class="btn btn-quiet" href="/dashboard">Try it in the dashboard</a>
+      </div>
+    </div>
+    <div class="xchat">
+      <div class="head">
+        <img src="/assets/raqib-x.svg" alt="">
+        <div><b style="font-size:14px">RaqibX</b><div class="mono" style="letter-spacing:.1em">glacier · 10M tokens</div></div>
+        <span class="badge badge-glacier" style="margin-left:auto">AI</span>
+      </div>
+      <div class="bubble me"><div class="who">You</div>Why did joins spike at 2am?</div>
+      <div class="bubble ai"><div class="who">RaqibX</div>41 accounts joined between 02:04 and 02:11, 38 of them created this week with no avatar. Raqib muted the burst and queued 6 for review. Nothing was deleted yet.</div>
+      <div class="bubble me"><div class="who">You</div>Delete the 38, keep the 3.</div>
+      <div class="bubble ai"><div class="who">RaqibX</div>Queued: 38 bans, 3 accounts whitelisted. Confirm in the dashboard and I will run it.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dashboard">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">The dashboard</span>
+      <h2>Every setting, one screen,<br>with a record of who changed it.</h2>
+      <p>Sign in with Discord, pick a server, and everything Raqib does is switchable — including the parts most bots keep for a support ticket.</p>
+    </div>
+    <div class="shot-frame" style="margin-top:40px">
+      <img src="/assets/dashboard-shot.png" alt="The Raqib dashboard overview">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">Pricing</span>
+      <h2>Free is the whole bot.<br>Paid is the extra hours.</h2>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <div style="display:flex;align-items:center;gap:12px"><img src="/assets/tier-watcher.png" alt="" style="width:56px;height:56px"><span class="badge">Free</span></div>
+        <div class="price">$0<small> / server</small></div>
+        <p class="muted" style="font-size:13.5px">Everything that keeps a server tidy.</p>
+        <ul>
+          <li>Automod, logging, welcome</li>
+          <li>Levels, roles, reaction panels</li>
+          <li>Tickets with transcripts</li>
+          <li>Autoresponders, giveaways, temp voice</li>
+          <li>Dashboard for every module</li>
+        </ul>
+        <a class="btn btn-ghost" href="/dashboard">Add Raqib</a>
+      </div>
+      <div class="plan hi">
+        <div style="display:flex;align-items:center;gap:12px"><img src="/assets/tier-lamp.png" alt="" style="width:56px;height:56px"><span class="badge badge-lamp">Pro</span><span class="badge">Most servers</span></div>
+        <div class="price">$4.99<small> / server / mo</small></div>
+        <p class="muted" style="font-size:13.5px">For servers with staff and rules that matter.</p>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Role-scoped dashboard access</li>
+          <li>Full audit trail and export</li>
+          <li>Server backup and restore</li>
+          <li>Custom branding and name</li>
+          <li>Advanced logs and limits</li>
+        </ul>
+        <a class="btn btn-primary" href="/dashboard">Upgrade in dashboard</a>
+      </div>
+      <div class="plan ai">
+        <div style="display:flex;align-items:center;gap:12px"><img src="/assets/tier-glacier.png" alt="" style="width:56px;height:56px"><span class="badge badge-glacier">RaqibX</span><span class="badge">AI</span></div>
+        <div class="price">$14.99<small> / server / mo</small></div>
+        <p class="muted" style="font-size:13.5px">Pro, plus the AI that reads the server for you.</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>AI moderation queue with verdicts</li>
+          <li>Natural-language automod rules</li>
+          <li>Ticket summaries and reply drafts</li>
+          <li>Nightly digest and raid detection</li>
+          <li>10M tokens a month, top-ups available</li>
+        </ul>
+        <a class="btn btn-glacier" href="/dashboard">Start RaqibX</a>
+      </div>
+      <div class="plan">
+        <div style="display:flex;align-items:center;gap:12px"><img src="/assets/tier-nightwatch.png" alt="" style="width:56px;height:56px"><span class="badge" style="background:rgba(255,122,47,.14);color:#FF7A2F">Nightwatch</span><span class="badge">RaqibX+</span></div>
+        <div class="price">$24.99<small> / server / mo</small></div>
+        <p class="muted" style="font-size:13.5px">For networks running many servers.</p>
+        <ul>
+          <li>Everything in RaqibX</li>
+          <li>25 servers, 30M tokens</li>
+          <li>2,000 AI messages a day</li>
+          <li>One year of logs</li>
+          <li>Dedicated support and a server badge</li>
+        </ul>
+        <a class="btn btn-ghost" href="/dashboard">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">Questions</span>
+      <h2>Short answers.</h2>
+    </div>
+    <div class="faq">
+      <details class="q" open><summary>Does Raqib store message content?</summary><p>It stores what it acts on: removed messages, warnings, ticket transcripts and moderation history. Everything else stays in Discord. The store is one JSON file you own.</p></details>
+      <details class="q"><summary>What does RaqibX actually send to the AI?</summary><p>Only what a feature needs: the message being judged, the ticket being summarised, or the server numbers a digest uses. Tokens are metered per server and visible on the usage page.</p></details>
+      <details class="q"><summary>Can I run it myself?</summary><p>Yes. It is a single Node app: a bot, a web server and a JSON store. Clone, fill <span class="mono">.env</span>, run <span class="mono">npm start</span>. Docker and Render files are included.</p></details>
+      <details class="q"><summary>Why an owl?</summary><p>Raqib means the one who watches. The owl keeps the night shift, and the lantern is the one accent colour in the whole product.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand" style="margin-bottom:12px"><img src="/assets/raqib-avatar.svg" alt="" style="width:30px;height:30px;border-radius:9px"><b style="font-family:var(--serif);font-size:24px;font-weight:400">Raqib</b></div>
+        <p style="max-width:280px">Keeps watch, so you don't have to. Built with discord.js, Express and one JSON file.</p>
+      </div>
+      <div><h4>Product</h4><a href="#modules">Features</a><a href="#raqibx">RaqibX</a><a href="#pricing">Pricing</a><a href="/dashboard">Dashboard</a></div>
+      <div><h4>Bot</h4><a href="#modules">Moderation</a><a href="#modules">Tickets</a><a href="#modules">Levels</a><a href="#faq">Privacy</a></div>
+      <div><h4>Project</h4><a href="#" id="repo">Source</a><a href="#faq">Self-host</a><a href="#faq">Status</a></div>
+    </div>
+    <div class="base"><span>RAQIB · MIT LICENCE</span><span>VIGIL OF THE NIGHT SHIFT</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MODULES = [
+  ['Automod','Banned words, invites, links, caps, mentions and spam — deleted or muted, your call.'],
+  ['Moderation','Ban, kick, timeout, warn and purge, each one written to the log with who did it.'],
+  ['Action log','Messages, members, roles, voice and moderation in one channel, in one shape.'],
+  ['Welcome','Embeds with placeholders, a real preview in the dashboard, goodbye messages too.'],
+  ['Levels','XP with a cooldown, rank and leaderboard, and role rewards at the levels you pick.'],
+  ['Roles','Autoroles on join, timed roles, and button panels members can press themselves.'],
+  ['Tickets','A support desk: panel, private channel, transcript, close, and a summary with RaqibX.'],
+  ['Autoresponders','Trigger words and phrases that answer once, not in a loop.'],
+  ['Giveaways','Timed draws with a button entry, reroll, and a record of who entered.'],
+  ['Temp voice','Join to create a room, and the room disappears when it empties.'],
+  ['Starboard','Highlight the posts the server liked, without a second bot.'],
+  ['RaqibX','The AI layer: moderation verdicts, summaries, digest, wizard. Paid, metered.'],
+];
+const grid = document.getElementById('module-grid');
+grid.innerHTML = MODULES.map(([name, desc]) => `
+  <div class="mod">
+    <div class="ico">${name[0]}</div>
+    <h3>${name}</h3>
+    <p>${desc}</p>
+  </div>`).join('');
+
+const toast = (msg) => {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+};
+document.querySelectorAll('#invite, #invite2, #repo').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    fetch('/api/invite').then(r => r.json()).then(d => {
+      if (d.url && d.url.includes('client_id=') && !d.url.includes('YOUR_CLIENT_ID')) window.location.href = d.url;
+      else toast('Set DISCORD_CLIENT_ID in .env to get the invite link');
+    }).catch(() => toast('Set DISCORD_CLIENT_ID in .env to get the invite link'));
+  });
+});
+</script>
+</body>
+</html>

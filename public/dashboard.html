@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raqib — dashboard</title>
+<link rel="icon" href="/assets/raqib-avatar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <img src="/assets/raqib-avatar.svg" alt="">
+      <div><b style="font-family:var(--serif);font-weight:400;font-size:22px">Raqib</b></div>
+    </div>
+
+    <div class="guild" id="guild-switch">
+      <div class="g" id="guild-initial">L</div>
+      <div style="min-width:0">
+        <div class="n" id="guild-name">Luxor Lounge</div>
+        <div class="s" id="guild-meta">1,284 members</div>
+      </div>
+      <span style="margin-left:auto;color:var(--dim);font-size:11px">▾</span>
+    </div>
+
+    <div class="grp">Server</div>
+    <a class="snav on" data-page="overview"><span class="i"></span>Overview</a>
+    <a class="snav" data-page="automod"><span class="i"></span>Automod</a>
+    <a class="snav" data-page="moderation"><span class="i"></span>Moderation</a>
+    <a class="snav" data-page="logging"><span class="i"></span>Action log</a>
+
+    <div class="grp">Members</div>
+    <a class="snav" data-page="welcome"><span class="i"></span>Welcome</a>
+    <a class="snav" data-page="levels"><span class="i"></span>Levels</a>
+    <a class="snav" data-page="roles"><span class="i"></span>Roles</a>
+
+    <div class="grp">Work</div>
+    <a class="snav" data-page="tickets"><span class="i"></span>Tickets</a>
+    <a class="snav" data-page="autoresponders"><span class="i"></span>Autoresponders</a>
+    <a class="snav" data-page="giveaways"><span class="i"></span>Giveaways</a>
+    <a class="snav" data-page="voice"><span class="i"></span>Temp voice</a>
+
+    <div class="grp">RaqibX · AI</div>
+    <a class="snav x" data-page="x-assistant"><span class="i"></span>Assistant</a>
+    <a class="snav x" data-page="x-moderation"><span class="i"></span>AI moderation<span class="lock" id="xlock1">◆</span></a>
+    <a class="snav x" data-page="x-digest"><span class="i"></span>Digest</a>
+    <a class="snav x" data-page="x-usage"><span class="i"></span>Usage</a>
+
+    <div class="grp">Account</div>
+    <a class="snav" data-page="plans"><span class="i"></span>Plans &amp; badges</a>
+    <a class="snav" data-page="settings"><span class="i"></span>Settings</a>
+    <a class="snav" data-page="audit"><span class="i"></span>Audit trail</a>
+
+    <div class="foot" id="plan-foot">Free plan · <a href="#" style="color:var(--saffron)">Upgrade</a></div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div>
+        <h1 id="page-title">Overview</h1>
+        <div class="sub" id="page-sub">What happened while you were away</div>
+      </div>
+      <div class="right">
+        <span class="pill-live" id="live">Bot online</span>
+        <div id="who" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)">
+          <img src="/assets/raqib-avatar.svg" style="width:26px;height:26px;border-radius:8px" alt="">
+          <span id="who-name">demo</span>
+        </div>
+      </div>
+    </div>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/assets/medallion.js"></script>
+<script src="/assets/app.js"></script>
+<script src="/assets/pages2.js"></script>
+</body>
+</html>
