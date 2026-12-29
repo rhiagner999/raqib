@@ -1,5 +1,6 @@
 /* Raqib dashboard — shell, state, and the server pages. */
 const S = { boot: null, page: 'overview', g: null, ai: [] };
+let SHOP = { items: [], coins: 0 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,6 +31,7 @@ const TITLES = {
   'x-moderation': ['RaqibX · AI moderation', 'Verdicts for the messages automod flagged'],
   'x-digest': ['RaqibX · Digest', 'One message a day'],
   'x-usage': ['RaqibX · Usage', 'Tokens, quota and what is on'],
+  cards: ['Profile cards', 'Backgrounds bought with coins'],
   plans: ['Plans and badges', 'Four tiers, four badges, real perks'],
   settings: ['Settings', 'Plan, backup and branding'],
   audit: ['Audit trail', 'Who changed what, and when'],
@@ -273,6 +275,7 @@ async function save(patch) {
 
 async function boot() {
   S.boot = await fetch('/api/bootstrap').then((r) => r.json());
+  SHOP = await fetch('/api/backgrounds').then((r) => r.json()).catch(() => ({ items: [], coins: 0 }));
   S.g = S.boot.guild;
   $('#guild-name').textContent = S.g.name;
   $('#guild-meta').textContent = `${num(S.g.members)} members`;
@@ -281,6 +284,16 @@ async function boot() {
   $('#live').textContent = S.boot.mode === 'demo' ? 'Demo data' : 'Bot online';
   $('#plan-foot').innerHTML = `${S.boot.plans[S.g.config.plan].name} plan · <a href="#" style="color:var(--saffron)">Upgrade</a>`;
   document.querySelectorAll('.snav').forEach((a) => a.addEventListener('click', () => { S.page = a.dataset.page; render(); }));
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-bg]');
+    if (!btn) return;
+    const item = SHOP.items.find((b) => b.id === btn.dataset.bg);
+    const path = item.owned ? 'equip' : 'buy';
+    const res = await fetch(`/api/backgrounds/${item.id}/${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ guildId: S.g.id }) });
+    const data = await res.json();
+    if (!res.ok) return toast(data.error || 'That did not work');
+    SHOP = data; render(); toast(item.owned ? 'Equipped' : `Bought ${item.name}`);
+  });
   render();
 }
 

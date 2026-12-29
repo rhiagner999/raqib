@@ -80,6 +80,19 @@ Object.assign(pages, {
     </div>
     ${card('Features on this server', S.boot.ai.features.map((f) => `<div class="row"><div class="grow"><div class="t">${esc(f.name)}</div><div class="d">${esc(f.line)}</div></div><span class="badge">${esc(f.where)}</span><span class="badge badge-ok">on</span></div>`).join(''), `<span class="badge badge-glacier">RaqibX</span>`)}`,
 
+  cards: () => `<div class="grid g4" id="shop">
+    ${SHOP.items.map((b) => `<div class="card" style="border-color:${b.equipped ? 'rgba(242,169,59,.45)' : 'var(--line)'}">
+      <img src="/api/backgrounds/${b.id}/preview.svg" alt="" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><b style="font-size:14px">${esc(b.name)}</b>
+        ${b.equipped ? '<span class="badge badge-lamp">equipped</span>' : b.owned ? '<span class="badge badge-ok">owned</span>' : `<span class="badge">${b.price} coins</span>`}</div>
+      <div class="d" style="color:var(--dim);font-size:12px;margin-top:4px">${esc(b.note)}</div>
+      <button class="btn ${b.equipped ? 'btn-ghost' : 'btn-primary'} btn-sm" style="margin-top:12px" data-bg="${b.id}" ${b.equipped ? 'disabled' : ''}>
+        ${b.equipped ? 'Active' : b.owned ? 'Equip' : `Buy · ${b.price}`}</button>
+    </div>`).join('')}
+  </div>
+  ${card('Your balance', `<div class="row"><div class="grow"><div class="t">Coins</div><div class="d">earned with XP, multiplied by your plan</div></div><span class="mono-cell">${num(SHOP.coins)}</span></div>
+    <p style="color:var(--dim);font-size:12.5px;margin-top:12px">A background costs 250–1,500 coins, so a few weeks of chatting buys one.</p>`)}`,
+
   settings: () => `<div class="grid g2">
       ${card('Plan', `<div class="row"><div class="grow"><div class="t">${S.boot.plans[S.g.config.plan].name}</div><div class="d">${S.g.config.plan === 'raqibx' ? 'AI on both surfaces, 10M tokens' : 'core modules only'}</div></div><button class="btn btn-primary btn-sm" data-act="upgrade">Change plan</button></div>
         <p style="color:var(--dim);font-size:12.5px;margin-top:14px">Checkout is not wired in this build. Plans are stored per server so the gating is real.</p>`)}
