@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { config, inviteUrl, log, PLANS, planAtLeast } from '../config.js';
 import { store } from '../store.js';
 import { answer, AI_FEATURES } from '../ai/index.js';
+import { BACKGROUNDS, backgroundSvg, byId } from '../cards/backgrounds.js';
 
 const DAY = 86_400_000;
 const dayKey = (d) => d.toISOString().slice(0, 10);
@@ -46,6 +47,10 @@ function demoGuild() {
   };
   g.levels = { sara: { xp: 1840, level: 6 }, omar: { xp: 4200, level: 9 }, nour: { xp: 640, level: 4 }, youssef: { xp: 9100, level: 13 } };
   g.ai = { tokensUsed: 1_240_000, month: new Date().toISOString().slice(0, 7) };
+  g.coins = g.coins || {};
+  g.coins['demo-user'] = g.coins['demo-user'] || 3200;
+  g.profiles = g.profiles || {};
+  g.profiles['demo-user'] = g.profiles['demo-user'] || { owned: ['ink'], equipped: 'ink' };
   return g;
 }
 
@@ -101,6 +106,45 @@ export function startWeb(bot = null) {
       log('ai', err.message);
       res.status(500).json({ error: err.message });
     }
+  });
+
+  const shopState = (g) => {
+    const profile = g.profiles?.['demo-user'] || { owned: ['ink'], equipped: 'ink' };
+    return { coins: g.coins?.['demo-user'] || 0, equipped: profile.equipped, items: BACKGROUNDS.map((b) => ({ ...b, owned: profile.owned.includes(b.id), equipped: profile.equipped === b.id })) };
+  };
+
+  app.get('/api/backgrounds', (req, res) => {
+    const g = config.demo ? demoGuild() : store.guild(req.query.guild || store.all()[0]?.meta.id);
+    res.json(shopState(g));
+  });
+
+  app.get('/api/backgrounds/:id/preview.svg', (req, res) => {
+    const b = byId(req.params.id);
+    res.type('image/svg+xml').send(`<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">${backgroundSvg(b.id, '#5FE3C0')}<rect x="0" y="0" width="512" height="512" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/></svg>`);
+  });
+
+  app.post('/api/backgrounds/:id/buy', (req, res) => {
+    const g = config.demo ? demoGuild() : store.guild(req.body?.guildId || store.all()[0]?.meta.id);
+    const b = byId(req.params.id);
+    g.profiles = g.profiles || {}; g.coins = g.coins || {};
+    const profile = (g.profiles['demo-user'] = g.profiles['demo-user'] || { owned: ['ink'], equipped: 'ink' });
+    if (profile.owned.includes(b.id)) return res.json({ ok: true, ...shopState(g) });
+    const balance = g.coins['demo-user'] || 0;
+    if (balance < b.price) return res.status(402).json({ error: 'Not enough coins', balance, price: b.price });
+    g.coins['demo-user'] = balance - b.price;
+    profile.owned.push(b.id);
+    profile.equipped = b.id;
+    store.audit(g.meta.id, { type: 'shop', actor: 'demo-user', detail: `bought background ${b.name}` });
+    res.json({ ok: true, ...shopState(g) });
+  });
+
+  app.post('/api/backgrounds/:id/equip', (req, res) => {
+    const g = config.demo ? demoGuild() : store.guild(req.body?.guildId || store.all()[0]?.meta.id);
+    const b = byId(req.params.id);
+    const profile = (g.profiles['demo-user'] = g.profiles['demo-user'] || { owned: ['ink'], equipped: 'ink' });
+    if (!profile.owned.includes(b.id)) return res.status(403).json({ error: 'Not owned' });
+    profile.equipped = b.id;
+    res.json({ ok: true, ...shopState(g) });
   });
 
   app.get('/healthz', (req, res) => res.json({ ok: true, mode: config.demo ? 'demo' : 'live', bot: Boolean(bot?.isReady?.()) }));
