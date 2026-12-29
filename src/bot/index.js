@@ -5,6 +5,8 @@ import {
 import { config, log, planAtLeast } from '../config.js';
 import { store } from '../store.js';
 import { answer } from '../ai/index.js';
+import { profileCard, renderProfilePng, avatarDataUri } from './profile.js';
+import { PLANS } from '../config.js';
 
 const seen = new Map(); // userId -> [timestamps]
 const recent = new Map(); // guildId:userId -> { content, at }
@@ -48,6 +50,8 @@ const commands = [
   new SlashCommandBuilder().setName('rank').setDescription('Show XP and level')
     .addUserOption((o) => o.setName('member').setDescription('Whose rank')),
   new SlashCommandBuilder().setName('leaderboard').setDescription('Top members by XP'),
+  new SlashCommandBuilder().setName('profile').setDescription('Your Raqib profile card')
+    .addUserOption((o) => o.setName('member').setDescription('Whose profile')),
   new SlashCommandBuilder().setName('ask').setDescription('Ask RaqibX about this server')
     .addStringOption((o) => o.setName('question').setDescription('Your question').setRequired(true)),
   new SlashCommandBuilder().setName('digest').setDescription('RaqibX digest for this server'),
@@ -136,6 +140,8 @@ async function startBot() {
           audit(msg.guild.id, { type: 'level', title: `Level ${next} reached`, detail: `${msg.author.username}${reward ? ' · reward role assigned' : ''}` });
         }
         g.levels[msg.author.id] = rec;
+        const mult = PLANS[c.plan]?.coinMultiplier || 1;
+        g.coins[msg.author.id] = Math.round((g.coins[msg.author.id] || 0) + gain * mult);
         store.bump(msg.guild.id, 'xpGranted');
       }
     }
@@ -284,6 +290,27 @@ async function startBot() {
         const top = Object.entries(store.guild(i.guild.id).levels).sort((a, b) => b[1].xp - a[1].xp).slice(0, 10);
         return i.reply({ embeds: [new EmbedBuilder().setColor(0xf2a93b).setTitle('Leaderboard')
           .setDescription(top.map(([id, v], n) => `${n + 1}. <@${id}> — level ${v.level} · ${v.xp} XP`).join('\n') || 'No XP yet.')] });
+      }
+
+      if (i.commandName === 'profile') {
+        await i.deferReply();
+        const user = i.options.getUser('member') || i.user;
+        const member = await i.guild.members.fetch(user.id).catch(() => null);
+        const g = store.guild(i.guild.id);
+        const rec = g.levels[user.id] || { xp: 0, level: 1 };
+        const ranked = Object.entries(g.levels).sort((a, b) => b[1].xp - a[1].xp);
+        const rank = (ranked.findIndex(([id]) => id === user.id) + 1) || ranked.length + 1;
+        const model = {
+          name: member?.displayName || user.username,
+          avatarUrl: await avatarDataUri(user.displayAvatarURL({ extension: 'png', size: 256 })),
+          serverIconUrl: i.guild.iconURL({ extension: 'png', size: 128 }) ? await avatarDataUri(i.guild.iconURL({ extension: 'png', size: 128 })) : '',
+          tier: c.plan || 'free', level: rec.level, xp: rec.xp, xpNext: xpFor(rec.level + 1),
+          rep: 0, coins: g.coins[user.id] || 0, rank, background: g.profiles?.[user.id]?.equipped || 'ink',
+          joined: member?.joinedAt ? member.joinedAt.toISOString().slice(0, 7) : '—',
+        };
+        const png = await renderProfilePng(model);
+        if (png) return i.editReply({ files: [{ attachment: png, name: 'raqib-profile.png' }] });
+        return i.editReply({ content: 'Card rendering is unavailable (install @resvg/resvg-js).' });
       }
 
       if (i.commandName === 'ask' || i.commandName === 'digest') {
