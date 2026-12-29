@@ -1,0 +1,29 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raqib owl mark">
+  <defs>
+    <linearGradient id="lamp" x1="56" y1="48" x2="150" y2="158" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD98A"/><stop offset=".5" stop-color="#F2A93B"/><stop offset="1" stop-color="#FF7A2F"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".32" r=".75">
+      <stop stop-color="#F2A93B" stop-opacity=".24"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="52" fill="#0B0D12"/>
+  <rect width="200" height="200" rx="52" fill="url(#halo)"/>
+  <!-- ear tufts -->
+  <path d="M62 62 44 24l40 20Z" fill="#F3E7D0"/>
+  <path d="M138 62 156 24l-40 20Z" fill="#F3E7D0"/>
+  <!-- head, wider than tall -->
+  <ellipse cx="100" cy="102" rx="60" ry="55" fill="#F3E7D0"/>
+  <!-- facial disc -->
+  <circle cx="76" cy="102" r="30" fill="#FBF4E4"/>
+  <circle cx="124" cy="102" r="30" fill="#FBF4E4"/>
+  <!-- eyes -->
+  <circle cx="76" cy="102" r="16" fill="url(#lamp)"/>
+  <circle cx="124" cy="102" r="16" fill="url(#lamp)"/>
+  <circle cx="76" cy="102" r="6.4" fill="#0B0D12"/>
+  <circle cx="124" cy="102" r="6.4" fill="#0B0D12"/>
+  <circle cx="80.6" cy="96.6" r="2.2" fill="#FFF9EC" opacity=".95"/>
+  <circle cx="128.6" cy="96.6" r="2.2" fill="#FFF9EC" opacity=".95"/>
+  <!-- beak -->
+  <path d="M100 112l8 13-8 9-8-9Z" fill="#FF7A2F"/>
+</svg>
